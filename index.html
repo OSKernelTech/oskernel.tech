@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSKernel | The Physical AI OS</title>
+<meta name="description" content="OSKernel builds the system software, plug-in hardware and RISC-V chip IP that let AI models operate real machines within limits set by the device maker.">
+<link rel="canonical" href="https://oskernel.tech/">
+<meta property="og:title" content="OSKernel | The Physical AI OS">
+<meta property="og:description" content="System software, plug-in hardware and RISC-V chip IP that let AI models operate real machines within limits set by the device maker.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oskernel.tech/">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="logo" href="index.html"><img src="assets/mark.svg" alt="">OSKernel</a>
+  <nav aria-label="Sections">
+    <a href="#products">Products</a>
+    <a href="#how">How it works</a>
+    <a href="#applications">Applications</a>
+    <a href="#company">Company</a>
+  </nav>
+  <a class="btn" href="#contact">Contact</a>
+</header>
+
+<main>
+<section class="wrap hero">
+  <h1>Let AI operate the physical world, safely</h1>
+  <div>
+    <p>OSKernel builds the system software between an AI model and a machine. A program written by the model runs in an isolated area first. Its output stays within limits set by the device maker, and once it passes a check it is saved on the device.</p>
+    <p class="cta"><a class="btn" href="mailto:contact@oskernel.tech">Email us</a><a class="btn line" href="#products">See products</a></p>
+  </div>
+</section>
+
+<section class="scope" aria-labelledby="scope">
+  <h2 class="wrap" id="scope">Motor current while a model tries the same move three times</h2>
+  <div class="plot" role="img" aria-label="Motor current over time with a fixed upper limit. The first try asks for more than the limit and is held at it. The second try swings back and forth. The third try stays under the limit and settles, and the saved program then repeats it.">
+    <div class="wrap">
+      <div class="run"><img src="assets/trace.svg" alt=""><i class="no" style="left:11.91%"></i><i class="no" style="left:44.69%"></i><i class="ok" style="left:75%"></i></div>
+      <span class="ask">Requested by the program</span>
+      <span class="lim">Limit set by the device maker</span>
+    </div>
+  </div>
+  <ol class="wrap tries">
+    <li><b>First try</b>Asks for more than the limit. The motor is held at the limit and the program is removed.</li>
+    <li><b>Second try</b>The current keeps swinging. The program is removed and the previous one takes back control.</li>
+    <li><b>Third try</b>Completes the move under the limit, settles, and passes the check.</li>
+    <li><b>Saved</b>The program stays on the device and repeats the move without the model.</li>
+  </ol>
+  <p class="wrap note">Illustration. The curves come from a simulation.</p>
+</section>
+
+<section class="wrap block" id="products">
+  <h2>One runtime, delivered three ways</h2>
+  <p class="intro">The same runtime goes onto chips already on the market, then into plug-in hardware, and finally into the chip itself.</p>
+  <div class="trio">
+    <article>
+      <img src="assets/runtime.svg" alt="A dark software layer above a grey chip. One area holds programs, an orange area holds the limits." width="400" height="270">
+      <h3>OSKernel Runtime</h3>
+      <p class="kind">System software</p>
+      <p class="what">Splits one chip into isolated areas, so a program written by a model cannot touch the part that holds the limits. Device functions are described in a form a model can read and call. The interface is based on MCP, with support for the Model Hardware Standard (MHS) planned once its specification is published.</p>
+      <dl>
+        <div><dt>Platforms</dt><dd>Renesas, NXP, Qualcomm</dd></div>
+        <div><dt>Status</dt><dd>Isolation software is used in customer projects. The model interface is in development.</dd></div>
+      </dl>
+    </article>
+    <article>
+      <img src="assets/dongle.svg" alt="A small dark device plugged into the rear panel of a laboratory instrument, with the same two areas on its top." width="400" height="270">
+      <h3>OSKernel Dongle</h3>
+      <p class="kind">Plug-in hardware</p>
+      <p class="what">For equipment that is already in use. It connects to a port the equipment already has and carries the same runtime, so a model can read status, adjust settings and help locate faults remotely.</p>
+      <dl>
+        <div><dt>First field</dt><dd>Scientific instruments</dd></div>
+        <div><dt>Status</dt><dd>In development</dd></div>
+      </dl>
+    </article>
+    <article>
+      <img src="assets/chip.svg" alt="A dark chip on a circuit board, with the same two areas built into it." width="400" height="270">
+      <h3>RISC-V chip</h3>
+      <p class="kind">Chip and IP</p>
+      <p class="what">For specialized equipment that is complex to operate. Isolation is built into the silicon, so programs can be tried and replaced repeatedly. The model runs in the cloud, so the chip does not need a large AI accelerator.</p>
+      <dl>
+        <div><dt>Partner</dt><dd>Chip IP designed with Nuclei System Technology, which handled the tape-out</dd></div>
+        <div><dt>Status</dt><dd>40 nm test chips are back from fabrication</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section class="pale" id="how">
+  <div class="wrap block">
+    <h2>How a new program reaches the machine</h2>
+    <div class="flow">
+      <div class="model"><b>AI model</b><span>Runs in the cloud</span></div>
+      <div class="arrow"></div>
+      <div class="device">
+        <p>Device controller</p>
+        <div class="parts">
+          <div class="area"><b>Trial area</b><span>New programs run here first</span></div>
+          <div class="path"></div>
+          <div class="pass">Passed the check</div>
+          <div class="area"><b>Control area</b><span>The program in charge of the machine</span></div>
+          <div class="path"></div>
+          <div class="guard"><b>Limits</b><span>Set by the device maker. Programs cannot change them.</span></div>
+        </div>
+      </div>
+      <div class="arrow"></div>
+      <div class="io"><b>Machine</b><span>Motors, valves, heaters and sensors</span></div>
+      <div class="back"><span>Measured readings return to the model</span></div>
+    </div>
+    <ol class="steps">
+      <li><b>Write</b>The model reads the component manuals and wiring notes, then writes a control program.</li>
+      <li><b>Try</b>The program runs in the isolated area with only the inputs and outputs it has been granted.</li>
+      <li><b>Check</b>Readings are compared with what was expected. A program that fails is removed and the outputs are reset.</li>
+      <li><b>Save</b>A program that passes moves to the control area and runs on the device by itself.</li>
+    </ol>
+    <p class="note">This is the product design. The trial and save functions are still in development.</p>
+  </div>
+</section>
+
+<section class="wrap block" id="applications">
+  <h2>Applications</h2>
+  <ul class="rows">
+    <li><b>Vehicles</b><span>Renesas platforms</span><span>Driver assistance and safety functions share one chip</span></li>
+    <li><b>Warehouse robots</b><span>NXP platforms</span><span>Safety functions move into the main controller in place of a separate safety PLC</span></li>
+    <li><b>Smart displays</b><span>Qualcomm platforms</span><span>System software adapted to the display's main chip</span></li>
+    <li><b>Scientific instruments</b><span>OSKernel Dongle</span><span>In development</span></li>
+  </ul>
+</section>
+
+<section class="wrap block company" id="company">
+  <h2>Company</h2>
+  <p>OSKernel is a system software and chip IP company. Its work covers virtualization, RISC-V memory protection and embedded control.</p>
+</section>
+</main>
+
+<footer class="end" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Contact</h2>
+      <a class="mail" href="mailto:contact@oskernel.tech">contact@oskernel.tech</a>
+      <p class="where">Customer projects, equipment pilots and chip partnerships</p>
+    </div>
+    <svg class="ring" viewBox="0 0 256 256" aria-hidden="true"><path fill="#fff" d="M52 25H84V63.6A78 78 0 1 1 63.6 84H25V52A128 128 0 1 0 52 25Z"/><circle cx="128" cy="128" r="25" fill="#FF9D00"/></svg>
+    <div class="foot">
+      <span>© 2026 OSKernel Technologies</span>
+      <nav aria-label="Footer">
+        <a href="#products">Products</a>
+        <a href="#how">How it works</a>
+        <a href="#applications">Applications</a>
+        <a href="#company">Company</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
