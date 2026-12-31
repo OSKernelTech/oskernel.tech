@@ -15,103 +15,190 @@
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
 <style>
+.bar{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:#fff}
+.btn{cursor:pointer;font-family:inherit}
+.btn.big{min-height:60px;padding:0 34px;font-size:19px}
+.btn.gold{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.btn.gold:hover{background:#fff;border-color:#fff}
 .kicker{color:var(--soft);font-size:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.lead{display:grid;grid-template-columns:6fr 5fr;gap:24px 56px;align-items:center;padding-block:clamp(24px,3.4vw,48px) clamp(40px,5vw,72px)}
-.lead h1{margin-top:12px;font-size:clamp(34px,4.3vw,56px)}
-.lead p{margin-top:18px;font-size:18px;max-width:34em}
-.lead img{width:100%;height:auto;background:var(--pale)}
-.signup{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;max-width:520px}
-.signup .btn{min-height:50px}
-.lead .fine{margin-top:12px;color:var(--soft);font-size:15px}
-.show{background:var(--ink);color:var(--mist)}
-.show .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:8px 40px;align-items:baseline;padding-block:26px}
-.show b{color:#fff;font-size:clamp(21px,2.1vw,27px)}
-.show span{font-size:18px}
-.show .booth{color:var(--amber);font-size:clamp(21px,2.1vw,27px);font-weight:600}
-.four{display:grid;grid-template-columns:1fr 1fr;gap:44px 28px;margin-top:36px}
-.four img{width:100%;height:auto;background:var(--pale)}
-.four h3{margin-top:18px;font-size:25px;line-height:1.25}
-.four p{margin-top:6px;max-width:32em}
-.block .note{margin-top:34px;color:var(--soft);font-size:15px}
-@media(max-width:960px){.lead{grid-template-columns:1fr}.show .wrap{grid-template-columns:1fr}}
-@media(max-width:640px){.four{grid-template-columns:1fr;gap:36px}}
+.screen{display:grid;align-items:center;min-height:calc(100svh - 77px);padding-block:clamp(40px,6vw,80px)}
+.screen .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px;align-items:center}
+.screen.flip .words{order:2}
+.screen h1,.screen h2{margin-top:12px;font-size:clamp(38px,5.2vw,72px);line-height:1.04;letter-spacing:-.025em}
+.screen h2 span{display:block;color:var(--soft)}
+.screen p.say{margin-top:20px;max-width:30em;font-size:clamp(18px,1.5vw,21px)}
+.screen img{width:100%;height:auto;background:var(--pale)}
+.screen .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px}
+.where{display:inline-flex;flex-wrap:wrap;gap:4px 10px;color:var(--ink);font-size:17px;font-weight:600}
+.where b{padding:1px 9px;background:var(--amber)}
+.pale{background:var(--pale)}
+.pale img{background:#fff}
+.wide .wrap{grid-template-columns:1fr}
+.wide img{margin-top:28px}
+@media(min-width:961px){.wide img{width:auto;max-width:100%;max-height:54svh}}
+.last{background:var(--ink);color:var(--mist);text-align:center}
+.last .wrap{grid-template-columns:1fr;justify-items:center}
+.last h2{color:#fff;font-size:clamp(44px,7vw,96px)}
+.last p.say{max-width:26em}
+.last .cta{justify-content:center}
+.last .btn.big{min-height:72px;padding:0 48px;font-size:22px}
+.last .where{margin-top:34px;color:#fff}
+.last .where b{color:var(--ink)}
+.small{background:var(--ink);color:var(--mist);font-size:15px}
+.small .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:18px;border-top:1px solid #36435A}
+.small a{margin-left:auto}
+dialog{width:min(520px,100% - 32px);padding:0;border:2px solid var(--ink);background:#fff;color:var(--text)}
+dialog::backdrop{background:rgba(17,24,39,.72)}
+dialog form{padding:32px}
+dialog h2{font-size:32px}
+dialog p{margin-top:10px}
+dialog input{width:100%;min-height:54px;margin-top:22px;padding:0 16px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit}
+dialog input::placeholder{color:var(--soft)}
+dialog .btn{width:100%;justify-content:center;min-height:54px;margin-top:12px}
+dialog .fine{color:var(--soft);font-size:15px}
+dialog .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+dialog [hidden]{display:none}
+@media(max-width:960px){
+  .screen{min-height:0}
+  .screen .wrap{grid-template-columns:1fr}
+  .screen.flip .words{order:0}
+  .last{min-height:calc(100svh - 69px)}
+}
 </style>
 </head>
 <body>
 
+<div class="bar">
 <header class="wrap top">
   <a class="logo" href="../"><img src="../assets/mark.svg" alt="">OSKernel</a>
   <nav aria-label="Sections">
     <a href="#what">What it does</a>
     <a href="#ces">CES 2027</a>
   </nav>
-  <a class="btn" href="#coupon">Get the coupon</a>
+  <a class="btn gold" data-join href="mailto:contact@oskernel.tech?subject=ATLAS%20waitlist&amp;body=Please%20add%20me%20to%20the%20ATLAS%20waitlist.">Join the waitlist</a>
 </header>
+</div>
 
 <main>
-<section class="wrap lead" id="coupon">
-  <div>
-    <p class="kicker">ATLAS · Work AI Hub</p>
-    <h1>One memory for your apps, your agents and the devices around you</h1>
-    <p>ATLAS is a small device that sits on your desk. It reads your Slack, email and calendar, tells you what needs you today, and hands the work to agents running on your other computers. Your memory is stored on the device.</p>
-    <p class="signup"><a class="btn" href="mailto:contact@oskernel.tech?subject=ATLAS%20launch%20coupon&amp;body=Please%20send%20me%20the%20ATLAS%20launch%20coupon.">Email me the coupon</a></p>
-    <p class="fine">Send this email and you get a launch coupon when ATLAS goes on sale. Your address is used for nothing else.</p>
-  </div>
-  <img src="img/device.jpg" alt="ATLAS on a desk stand. The screen reads: Good morning. 2 priorities for today." width="900" height="900">
-</section>
-
-<section class="show" id="ces">
+<section class="screen">
   <div class="wrap">
-    <b>CES 2027</b>
-    <span>January 6 to 9 · Las Vegas Convention Center, Central Hall · at the Khadas booth</span>
-    <span class="booth">Booth #26721</span>
+    <div class="words">
+      <p class="kicker">ATLAS · Work AI Hub</p>
+      <h1>One memory for your apps, your agents and the devices around you</h1>
+      <p class="say">ATLAS is a small device that sits on your desk. It reads your Slack, email and calendar, tells you what needs you today, and hands the work to agents running on your other computers.</p>
+      <p class="cta">
+        <a class="btn big" data-join href="mailto:contact@oskernel.tech?subject=ATLAS%20waitlist&amp;body=Please%20add%20me%20to%20the%20ATLAS%20waitlist.">Join the waitlist</a>
+        <span class="where" id="ces">CES 2027 · Jan 6 to 9 · LVCC Central Hall <b>Booth #26721</b></span>
+      </p>
+    </div>
+    <img src="img/device.jpg" alt="ATLAS on a desk stand. The screen reads: Good morning. 2 priorities for today." width="900" height="900">
   </div>
 </section>
 
-<section class="wrap block" id="what">
-  <h2>What ATLAS does on a desk</h2>
-  <div class="four">
-    <article>
-      <img src="img/priorities.jpg" alt="ATLAS screen listing today's top priority, beside the line: 36 messages. 2 that matter." width="1600" height="900" loading="lazy">
-      <h3>Priorities</h3>
-      <p>36 new messages across Slack, Gmail and Calendar become the two that need you today.</p>
-    </article>
-    <article>
-      <img src="img/reminder.jpg" alt="ATLAS screen reading: Alex needs your update by 3 PM. Due in 1 hour." width="1600" height="900" loading="lazy">
-      <h3>Reminders</h3>
-      <p>ATLAS speaks up an hour before the deadline, without being asked.</p>
-    </article>
-    <article>
-      <img src="img/agents.jpg" alt="ATLAS connected to a Khadas Mind, with two agents working on a monitor." width="1600" height="900" loading="lazy">
-      <h3>Agents on other machines</h3>
-      <p>ATLAS splits the job and hands each part to an agent running on a Khadas Mind on the same desk.</p>
-    </article>
-    <article>
-      <img src="img/approval.jpg" alt="ATLAS screen asking: Send both to Alex? Beside the line: Nothing leaves without your OK." width="1600" height="900" loading="lazy">
-      <h3>Approval</h3>
-      <p>Nothing is sent until you press the button.</p>
-    </article>
+<section class="screen flip pale" id="what">
+  <div class="wrap">
+    <div class="words">
+      <p class="kicker">Priorities</p>
+      <h2>36 messages. <span>2 that matter.</span></h2>
+      <p class="say">New messages across Slack, Gmail and Calendar become the two that need you today.</p>
+    </div>
+    <img src="img/priorities-device.jpg" alt="ATLAS screen listing today's top priority, picked from 36 messages." width="960" height="900" loading="lazy">
   </div>
-  <p class="note">Illustrations. ATLAS runs on the Khadas VIM 5 Block.</p>
+</section>
+
+<section class="screen">
+  <div class="wrap">
+    <div class="words">
+      <p class="kicker">Reminders</p>
+      <h2>One hour left. <span>ATLAS speaks up.</span></h2>
+      <p class="say">It tells you before the deadline, without being asked.</p>
+    </div>
+    <img src="img/reminder-device.jpg" alt="ATLAS screen reading: Alex needs your update by 3 PM. Due in 1 hour." width="960" height="900" loading="lazy">
+  </div>
+</section>
+
+<section class="screen wide pale">
+  <div class="wrap">
+    <div class="words">
+      <p class="kicker">Agents on other machines</p>
+      <h2>One hub. <span>Every machine on your desk.</span></h2>
+      <p class="say">ATLAS splits the job and hands each part to an agent running on a Khadas Mind beside it.</p>
+    </div>
+    <img src="img/agents.jpg" alt="ATLAS connected to a Khadas Mind, with two agents working on a monitor." width="1600" height="900" loading="lazy">
+  </div>
+</section>
+
+<section class="screen flip">
+  <div class="wrap">
+    <div class="words">
+      <p class="kicker">Approval</p>
+      <h2>Nothing leaves <span>without your OK.</span></h2>
+      <p class="say">The work comes back to ATLAS. You press one button, and only then is it sent.</p>
+    </div>
+    <img src="img/approval-device.jpg" alt="ATLAS screen asking: Send both to Alex? with a Send to Alex button." width="960" height="900" loading="lazy">
+  </div>
+</section>
+
+<section class="screen last">
+  <div class="wrap">
+    <h2>Join the waitlist</h2>
+    <p class="say">Waitlist members get a launch coupon when ATLAS goes on sale.</p>
+    <p class="cta"><a class="btn big gold" data-join href="mailto:contact@oskernel.tech?subject=ATLAS%20waitlist&amp;body=Please%20add%20me%20to%20the%20ATLAS%20waitlist.">Join the waitlist</a></p>
+    <p class="where">See it first at CES 2027 · LVCC Central Hall <b>Booth #26721</b></p>
+  </div>
 </section>
 </main>
 
-<footer class="end">
+<footer class="small">
   <div class="wrap">
-    <div>
-      <h2>Contact</h2>
-      <a class="mail" href="mailto:contact@oskernel.tech">contact@oskernel.tech</a>
-      <p class="where">ATLAS is built by OSKernel</p>
-    </div>
-    <svg class="ring" viewBox="0 0 256 256" aria-hidden="true"><path fill="#fff" d="M52 25H84V63.6A78 78 0 1 1 63.6 84H25V52A128 128 0 1 0 52 25Z"/><circle cx="128" cy="128" r="25" fill="#FF9D00"/></svg>
-    <div class="foot">
-      <span>© 2026 OSKernel Technologies</span>
-      <nav aria-label="Footer">
-        <a href="../">OSKernel</a>
-        <a href="#coupon">Get the coupon</a>
-      </nav>
-    </div>
+    <span>© 2026 OSKernel Technologies</span>
+    <span>ATLAS runs on the Khadas VIM 5 Block. Images are illustrations.</span>
+    <a href="mailto:contact@oskernel.tech">contact@oskernel.tech</a>
   </div>
 </footer>
+
+<dialog id="join" aria-labelledby="join-title">
+  <button class="x" type="button" aria-label="Close" data-close>×</button>
+  <form id="join-form" novalidate>
+    <div data-step="ask">
+      <h2 id="join-title">Join the waitlist</h2>
+      <p>Leave your email. You get a launch coupon when ATLAS goes on sale.</p>
+      <input type="email" name="email" required autocomplete="email" placeholder="you@company.com" aria-label="Email address">
+      <button class="btn" type="submit">Join the waitlist</button>
+      <p class="fine">Your address is used for nothing else.</p>
+    </div>
+    <div data-step="done" hidden>
+      <h2 data-done-title></h2>
+      <p data-done></p>
+      <button class="btn" type="button" data-close>Close</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+// Where waitlist emails are posted. While this is empty, the dialog hands the address to the visitor's mail app.
+var ENDPOINT = "";
+var dlg = document.getElementById("join"), form = document.getElementById("join-form");
+var ask = form.querySelector('[data-step="ask"]'), done = form.querySelector('[data-step="done"]'), msg = form.querySelector("[data-done]"), head = form.querySelector("[data-done-title]");
+document.querySelectorAll("[data-join]").forEach(function (b) {
+  b.addEventListener("click", function (e) { e.preventDefault(); ask.hidden = false; done.hidden = true; dlg.showModal(); form.email.focus(); });
+});
+document.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", function () { dlg.close(); }); });
+dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (!form.email.checkValidity()) { form.email.reportValidity(); return; }
+  var email = form.email.value.trim();
+  function finish(title, text) { head.textContent = title; msg.textContent = text; ask.hidden = true; done.hidden = false; }
+  if (ENDPOINT) {
+    fetch(ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
+      .then(function (r) { if (!r.ok) throw 0; finish("You're on the list", "We'll email " + email + " when ATLAS goes on sale."); })
+      .catch(function () { finish("That didn't go through", "Please email contact@oskernel.tech instead."); });
+  } else {
+    location.href = "mailto:contact@oskernel.tech?subject=ATLAS%20waitlist&body=" + encodeURIComponent("Please add " + email + " to the ATLAS waitlist.");
+    finish("One more step", "Your mail app has a message ready. Press send to join.");
+  }
+});
+</script>
 </body>
 </html>
